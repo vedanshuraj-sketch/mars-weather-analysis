@@ -1,0 +1,18 @@
+# Dashboard
+streamlit>=1.52.0
+plotly
+
+# Data processing
+pandas
+numpy
+scipy
+
+# Visualization
+matplotlib
+seaborn
+
+# Notebook environment
+jupyter
+
+# HTTP requests
+requests
