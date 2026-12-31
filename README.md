@@ -2,7 +2,7 @@
 
 **Exploring atmospheric pressure and temperature at Gale Crater with NASA Curiosity rover (REMS) measurements**
 
-![Mars Weather Explorer dashboard](images/dashboard_overview.png)
+![Mars Weather Explorer dashboard](results/dashboard/Screenshot%202026-12-31%20182021.png)
 
 > [!WARNING]
 > **Current results are preliminary.** The missing-value code `-999` is still present in the processed data and is being counted as a real measurement. This distorts several averages and charts. See [Known data issue](#known-data-issue) before quoting any number.
@@ -82,16 +82,31 @@ jupyter notebook
 streamlit run dashboard/app.py
 ```
 
-**Expected layout:**
+**Project layout:**
 
 ```text
-Mars_Weather_Project/
+mars-weather-analysis/
+├── README.md
+├── requriements.txt
+├── dashboard/
+│   └── app.py
 ├── data/
-│   ├── raw/          # original NASA .TAB and .LBL files
-│   └── processed/    # mars_weather_combined.csv, mars_weather_cleaned.csv
-├── notebooks/        # 01 to 09, from data understanding to visualisation
-├── dashboard/app.py
-└── results/          # PNG figures
+│   ├── raw/            # sol_00001 ... sol_00024 folders and MODRDR6.txt
+│   └── processed/      # mars_weather_combined.csv, mars_weather_cleaned.csv
+├── notebooks/
+│   ├── 01_data_collection.ipynb
+│   ├── 02_understanding_columns.ipynb
+│   ├── 03_combine_mars_data.ipynb
+│   ├── 04_data_quality_assessment.ipynb
+│   ├── 05_data_cleaning.ipynb
+│   ├── 06_exploratory_data_analysis.ipynb
+│   ├── 07_martian_seasonal_analysis.ipynb
+│   ├── 08_advanced_statistical_analysis.ipynb
+│   └── 09_scientific_visualizations.ipynb
+├── results/            # PNG figures
+│   └── dashboard/      # dashboard screenshots
+├── src/
+└── visualizations/
 ```
 
 ## Using the dashboard
@@ -111,19 +126,19 @@ Mars_Weather_Project/
 
 ### Pressure by Sol
 
-![Dashboard pressure by Sol](images/dashboard_pressure.png)
+![Dashboard pressure by Sol](results/dashboard/Screenshot%202026-12-31%20182040.png)
 
 The line is the mean for each Sol and the shading runs from minimum to maximum. Gaps are Sols without data. Points at -1000 Pa are the missing-value code, not real pressure.
 
 ### Temperature by Sol
 
-![Dashboard temperature by Sol](images/dashboard_temperature.png)
+![Dashboard temperature by Sol](results/dashboard/Screenshot%202026-12-31%20182054.png)
 
 Points near -1272 °C are the same code (`-999 K` converted to Celsius).
 
 ### Daily cycle
 
-![Dashboard daily cycle](images/dashboard_daily_cycle.png)
+![Dashboard daily cycle](results/dashboard/Screenshot%202026-12-31%20182114.png)
 
 Each point is the mean of all selected readings in that local hour. The sharp dip at hour 14, and the lower value at hour 13, should not be read as weather: they are consistent with missing-value codes in those hours.
 
@@ -131,37 +146,37 @@ Each point is the mean of all selected readings in that local hour. The sharp di
 
 ### Pressure trend
 
-![Mean pressure by Sol](images/pressure_trend.png)
+![Mean pressure by Sol](results/pressure_trend.png)
 
 Mean pressure per Sol. The very low value at Sol 1 and the dips at Sols 9, 11, 13 and 20 come from the missing-value code.
 
 ### Temperature trend
 
-![Mean temperature by Sol](images/temperature_trend.png)
+![Mean temperature by Sol](results/temperature_trend.png)
 
 Mean ambient temperature per Sol, affected on the same Sols.
 
 ### Pressure distribution
 
-![Pressure distribution](images/pressure_distribution.png)
+![Pressure distribution](results/pressure_distribution.png)
 
 Most readings lie roughly between 650 and 800 Pa. The small bar near -1000 is invalid data.
 
 ### Temperature distribution
 
-![Temperature distribution](images/temperature_distribution.png)
+![Temperature distribution](results/temperature_distribution.png)
 
 Most readings lie roughly between -100 and 0 °C. The bar near -1272 °C is invalid data.
 
 ### Pressure and temperature
 
-![Pressure against temperature](images/pressure_temperature_relationship.png)
+![Pressure against temperature](results/pressure_temperature_relationship.png)
 
 **Do not use the fitted line.** It is pulled by the invalid points. The main cluster of real readings suggests that warmer readings tend to have *lower* pressure, the opposite of the line's direction.
 
 ### Correlation matrix
 
-![Correlation matrix](images/weather_correlation_heatmap.png)
+![Correlation matrix](results/weather_correlation_heatmap.png)
 
 **Do not quote these values yet.** Invalid codes affect the correlations, including the 0.80 between pressure and temperature. The vertical wind speed row is blank because no correlation could be calculated for it.
 
@@ -179,7 +194,7 @@ The daily-cycle values pool all Sols, so treat them as indicative until the data
 
 `-999` marks missing values, but it is still treated as a number. Judging from the histograms, this is about 2,000 readings (around 1%), enough to distort means, minimums, fitted lines and correlations.
 
-**Suggested fix**, in the cleaning notebook, before converting to Celsius:
+**Suggested fix**, in `notebooks/05_data_cleaning.ipynb`, before converting to Celsius:
 
 ```python
 import numpy as np
